@@ -15,6 +15,9 @@
   --color-seal: #b3352b;
   --color-seal-ink: #8e2a22;
   --color-seal-tint: #f7e8e4;
+
+  --ease-file: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
@@ -65,8 +68,57 @@
   .tnum {
     font-variant-numeric: tabular-nums;
   }
-  /* The one authored moment: the seal press. Fires once per acta via .sealed.
-     Hidden-before-press applies only when scripting runs; otherwise seals print static. */
+
+  /* Physical folder tab: rises from the top edge of a sheet, overlaps its border by 1px. */
+  .folder-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 30px;
+    padding: 0 0.875rem;
+    border: 1px solid var(--color-line-dark);
+    border-bottom: 0;
+    background: var(--color-card);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+    transition:
+      color 180ms var(--ease-file),
+      border-color 180ms var(--ease-file),
+      transform 180ms var(--ease-file);
+  }
+  .group:hover .folder-tab,
+  .group:focus-visible .folder-tab {
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+    transform: translateY(-2px);
+  }
+
+  /* Clause rule draws like a ruled line; static when reduced motion is requested. */
+  .clause-rule {
+    display: block;
+    height: 2px;
+    background: var(--color-ink);
+    transform-origin: left center;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .clause-rule {
+      transform: scaleX(0);
+    }
+    .in-view .clause-rule {
+      animation: rule-draw 520ms var(--ease-file) forwards;
+    }
+  }
+  @keyframes rule-draw {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* The seal press: fires once per acta when it scrolls into view. */
   .seal {
     opacity: 1;
   }
@@ -75,7 +127,7 @@
       opacity: 0;
     }
     .seal.sealed {
-      animation: seal-press 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: seal-press 260ms var(--ease-file) forwards;
     }
   }
   @keyframes seal-press {
@@ -90,6 +142,134 @@
     100% {
       opacity: 1;
       transform: scale(1) rotate(-8deg);
+    }
+  }
+
+  /* Scroll reveal: elements rise 10px and fade in once, staggered by --reveal-delay. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 480ms var(--ease-file) var(--reveal-delay, 0ms),
+        transform 480ms var(--ease-file) var(--reveal-delay, 0ms);
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead-in {
+      animation: masthead-in 560ms var(--ease-file) both;
+    }
+    .scroll-cue-arrow {
+      animation: scroll-nudge 1.6s var(--ease-file) infinite;
+    }
+    .scroll-cue-ring {
+      animation: scroll-ring 2.2s var(--ease-file) infinite;
+    }
+  }
+  .scroll-cue-ring {
+    opacity: 0;
+  }
+  @keyframes scroll-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+    70%,
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+  @keyframes masthead-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes scroll-nudge {
+    0%,
+    100% {
+      transform: translateY(-2px);
+      opacity: 0.4;
+    }
+    50% {
+      transform: translateY(3px);
+      opacity: 1;
+    }
+  }
+
+  .exhibit-img {
+    animation: exhibit-in 220ms var(--ease-file) both;
+  }
+  @keyframes exhibit-in {
+    from {
+      opacity: 0;
+      transform: scale(0.992);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .link-arrow {
+    transition: transform 180ms var(--ease-file);
+  }
+  a:hover .link-arrow,
+  a:focus-visible .link-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .copied-pop {
+    animation: copied-pop 240ms var(--ease-press);
+  }
+  @keyframes copied-pop {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(0.96);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .visor-in {
+    animation: visor-in 180ms ease-out both;
+  }
+  @keyframes visor-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .visor-img-in {
+    animation: visor-img-in 220ms var(--ease-file) both;
+  }
+  @keyframes visor-img-in {
+    from {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 }

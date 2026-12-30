@@ -24,11 +24,13 @@ to get hired. Success means a recruiter reaches the contact section and writes a
 
 ## Positioning
 
-Freelance client systems actually deployed and running — an on-premise clinic CRM on
-n8n/Docker to avoid hosting costs, a sales bot with idempotent PostgreSQL storage —
-plus RAG depth (pure LangChain, TITEC 2026 paper co-author) and an IoT award
-(3rd place, Comufest 2026). A neighboring portfolio cannot truthfully copy deployed
-client work; this one must show systems in production, not prototypes.
+Client systems actually deployed and running: Luka, a WhatsApp sales assistant live
+at luka.thecrossingstudio.com; Alfa y Omega, an online store live at
+alfayomegastore.com; an on-premise clinic CRM on n8n/Docker to avoid hosting costs;
+and a sales bot with idempotent PostgreSQL storage, plus RAG depth (pure LangChain,
+TITEC 2026 paper co-author) and an IoT award (3rd place, Comufest 2026). A
+neighboring portfolio cannot truthfully copy deployed client work; this one must
+show systems in production, not prototypes.
 
 ## Operating Context
 
@@ -38,22 +40,24 @@ still read cleanly. Motion exists only if it never slows scanning.
 
 ## Capabilities and Constraints
 
-- English copy; reuse all current content: 6 projects, photos, certificates, experience.
+- English copy; reuse all current content: 8 projects (Luka and Alfa y Omega added), photos, certificates, experience.
 - Contact paths: email (landerx345@gmail.com), GitHub (LanderXavier), LinkedIn.
-- Binding constraint volunteered by the owner: must not look AI-made — no dark-neon
+- Binding constraint volunteered by the owner: must not look AI-made: no dark-neon
   template aesthetic, no generic template copy, no gratuitous library animation.
 - Real project gallery images and the GitHub link for bot_ventas carry over.
 
 ## Brand Commitments
 
 Name: Lander Lliguicota. Title: AI & Automation Engineer. Base: Quito, Ecuador.
-No logo, no palette, no typeface is carried over — the visual world is replaced.
+No logo, no palette, no typeface is carried over; the visual world is replaced.
 
 ## Evidence on Hand
 
 - Project screenshots in the current repo (`src/assets/` subfolders: dental, rag,
-  ventas, moodmirror, farm, kichwa) plus hero photo (`src/assets/hero.png`).
-- Live repo link: `https://github.com/LanderXavier/bot_ventas`.
+  ventas, moodmirror, farm, kichwa, luka, alfa) plus hero photo (`src/assets/hero.png`).
+- Live links: `https://luka.thecrossingstudio.com/login`, `https://alfayomegastore.com`,
+  `https://github.com/LanderXavier/LukaV1`, `https://github.com/LanderXavier/AlfayOmegastore`,
+  `https://github.com/LanderXavier/bot_ventas`.
 - Certificates: Scrum Foundation, Samsung Innovation Campus (assets in `src/assets/cert/`).
 - Absent and must not be fabricated: testimonials, client names, metrics without a source.
 

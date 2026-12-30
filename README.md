@@ -1,4 +1,4 @@
-# Lander Lliguicota — Portfolio 2.0
+# Lander Lliguicota · Portfolio 2.0
 
 Personal portfolio, designed as a commissioning dossier ("receiving file"):
 background, sealed delivery records, work history with credentials, signature block.

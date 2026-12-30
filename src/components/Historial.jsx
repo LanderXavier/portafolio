@@ -7,7 +7,7 @@ function CertRow({ cert }) {
   const [open, setOpen] = useState(false)
   if (!cert.image) {
     return (
-      <li className="flex items-center gap-3 py-3.5 border-b border-line">
+      <li className="reveal flex items-center gap-3 py-3.5 border-b border-line" data-reveal>
         <Award size={17} className="text-faint shrink-0" />
         <div>
           <div className="font-semibold text-[15px] leading-snug">{cert.title}</div>
@@ -19,27 +19,40 @@ function CertRow({ cert }) {
 
   const panelId = `diploma-${cert.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`
   return (
-    <li className="border-b border-line">
+    <li className="reveal border-b border-line" data-reveal>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={`${open ? 'Hide' : 'Show'} diploma: ${cert.title}`}
-        className="w-full flex items-center gap-3 py-3.5 text-left hover:bg-paper px-1"
+        className="group w-full flex items-center gap-3 py-3.5 text-left hover:bg-paper active:bg-line/40 transition-colors duration-150 px-1"
       >
         <Award size={17} className="text-seal shrink-0" />
         <span className="flex-1">
           <span className="block font-semibold text-[15px] leading-snug">{cert.title}</span>
           <span className="block font-mono text-[11px] text-faint mt-0.5">{cert.issuer}</span>
         </span>
-        <span aria-hidden="true" className="text-faint">
+        <span
+          aria-hidden="true"
+          className="w-9 h-9 shrink-0 inline-flex items-center justify-center border border-transparent text-faint transition-[color,border-color,transform] duration-200 group-hover:text-ink group-hover:border-line-dark active:scale-90"
+        >
           {open ? <Minus size={15} /> : <Plus size={15} />}
         </span>
       </button>
-      <div id={panelId} className={`grid ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+      <div
+        id={panelId}
+        inert={!open}
+        className={`grid transition-[grid-template-rows] duration-300 ease-file ${
+          open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+        }`}
+      >
         <div className="overflow-hidden">
-          <figure className="mb-4">
+          <figure
+            className={`mb-4 transition-opacity duration-300 ease-file ${
+              open ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
             <img
               src={cert.image}
               alt={cert.title}
@@ -60,10 +73,12 @@ export default function Historial() {
   return (
     <Clausula n={3} name="Record" job="Work history and credentials">
       <ol className="border-t border-line">
-        {EXPERIENCES.map((e) => (
+        {EXPERIENCES.map((e, i) => (
           <li
             key={`${e.role}-${e.company}`}
-            className="grid sm:grid-cols-[190px_1fr] gap-1 sm:gap-6 py-5 border-b border-line"
+            data-reveal
+            style={{ '--reveal-delay': `${Math.min(i, 3) * 50}ms` }}
+            className="reveal grid sm:grid-cols-[190px_1fr] gap-1 sm:gap-6 py-5 border-b border-line"
           >
             <div className="font-mono text-[11px] text-faint tnum">
               {e.period}
@@ -94,7 +109,9 @@ export default function Historial() {
         ))}
       </ol>
 
-      <h3 className="font-display text-xl font-bold tracking-tight mt-12 mb-2">Credentials</h3>
+      <h3 className="font-display text-xl font-bold tracking-tight mt-12 mb-2 reveal" data-reveal>
+        Credentials
+      </h3>
       <ul className="border-t border-line">
         {CERTS.map((c) => (
           <CertRow key={c.title} cert={c} />

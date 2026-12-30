@@ -11,6 +11,8 @@ const ventasImages = collect(import.meta.glob('./assets/ventas/*', { eager: true
 const moodImages = collect(import.meta.glob('./assets/moodmirror/*', { eager: true, import: 'default' }))
 const farmImages = collect(import.meta.glob('./assets/farm/*', { eager: true, import: 'default' }))
 const kichwaImages = collect(import.meta.glob('./assets/kichwa/*', { eager: true, import: 'default' }))
+const lukaImages = collect(import.meta.glob('./assets/luka/*', { eager: true, import: 'default' }))
+const alfaImages = collect(import.meta.glob('./assets/alfa/*', { eager: true, import: 'default' }))
 
 const certImages = Object.fromEntries(
   Object.entries(import.meta.glob('./assets/cert/*', { eager: true, import: 'default' })).map(
@@ -26,15 +28,20 @@ export const CANDIDATE = {
   github: 'https://github.com/LanderXavier',
   linkedin: 'https://linkedin.com/in/lander-lliguicota',
   photo: heroPhoto,
+  cv: null, // put a PDF in public/ and set e.g. 'cv-lander-lliguicota.pdf'
   statement:
-    'I ship client systems that run in production, from clinic scheduling to sales registration, and I research RAG architectures.',
-  signals: ['Client systems live in production'],
+    'I ship client systems that run in production: clinic scheduling, WhatsApp sales, an online store. I also research RAG architectures.',
+  signals: [
+    'Four client systems live in production',
+    'TITEC 2026 paper co-author on RAG orchestration',
+    '3rd place, Comufest 2026 · IoT telemetry',
+  ],
 }
 
 export const SCREEN_CHECKS = [
   { check: 'Scope', detail: 'AI engineering and automation roles: RAG, agents, backends, data.' },
   { check: 'Proof rule', detail: 'Every claim below carries its evidence: deployed system, paper, award, or repo.' },
-  { check: 'Stack under review', detail: 'Python · LangChain · LangGraph · FastAPI · PostgreSQL · n8n · Qdrant.' },
+  { check: 'Stack on record', detail: 'Python · LangChain · LangGraph · FastAPI · PostgreSQL · n8n · Qdrant.' },
 ]
 
 export const AREAS = [
@@ -48,7 +55,54 @@ export const AREAS = [
 
 export const PROJECTS = [
   {
+    id: 'luka',
+    tier: 'core',
+    impact: 'Live at luka.thecrossingstudio.com: sellers log a sale in a chat message or receipt photo, and owners get totals without a spreadsheet.',
+    links: [
+      { label: 'Live site', url: 'https://luka.thecrossingstudio.com/login' },
+      { label: 'Repository', url: 'https://github.com/LanderXavier/LukaV1' },
+    ],
+    title: 'Luka · WhatsApp Sales Assistant',
+    oneLiner: 'Production WhatsApp assistant that registers sales from text and receipt photos, with owner and operator panels.',
+    desc: 'A production product for small businesses. Sellers message Luka a sale in plain text or as a receipt photo; the bot extracts amount, payment method, customer and reference, asks for anything missing, and stores the sale only after the seller confirms. Owners query totals and seller breakdowns by chat, while business admins and the operator manage teams, branches and sales from Next.js panels. Gemini is the primary interpreter with Claude as fallback and local Tesseract OCR, and every business is isolated with PostgreSQL row-level security.',
+    stack: 'Python · FastAPI · PostgreSQL · Gemini · Claude · Tesseract · Next.js · WhatsApp · Docker',
+    proof: 'Deployed',
+    features: [
+      'WhatsApp sales registration from text or receipt photos',
+      'Draft → confirmation → saved; nothing is stored until the seller confirms',
+      'Local Tesseract OCR, Gemini as primary interpreter and Claude as fallback',
+      'Totals and reports computed in PostgreSQL, per business with row-level security',
+      'Next.js panels for business admins and the operator, live on a VPS behind Caddy',
+    ],
+    images: lukaImages,
+  },
+  {
+    id: 'alfa-omega',
+    tier: 'core',
+    impact: 'Live at alfayomegastore.com: a phone-first storefront that keeps serving its cached catalog even when the home server behind the API is offline.',
+    links: [
+      { label: 'Live store', url: 'https://alfayomegastore.com' },
+      { label: 'Repository', url: 'https://github.com/LanderXavier/AlfayOmegastore' },
+    ],
+    title: 'Alfa y Omega · Online Store',
+    oneLiner: 'Live tech store in Quito with a WhatsApp checkout and a self-serve owner panel.',
+    desc: 'An online store for a technology shop in Quito, built as a React 19 + Vite storefront on Cloudflare Pages with a dependency-free Node API running on a home server behind a Cloudflare Tunnel. Catalog, product photos and open/closed status load from the API with a localStorage fallback, so the shop never blocks on the server. Shoppers search and filter products, keep a cart across visits and send the finished order to WhatsApp; the owner manages orders, customers, products, stock and store copy from a password-protected admin panel.',
+    stack: 'React · Vite · Node.js · Cloudflare Pages · Cloudflare Tunnel · Docker · WhatsApp',
+    proof: 'Deployed',
+    features: [
+      'Phone-first catalog with search, categories, sorting and product pages',
+      'Cart persisted in localStorage with a structured WhatsApp order message',
+      'Open/closed indicator read live from the home-server API',
+      'Owner panel for orders, customers, products, stock and store texts',
+      'Static frontend plus cached catalog keep the store online if the server sleeps',
+    ],
+    images: alfaImages,
+  },
+  {
     id: 'crm-agent',
+    tier: 'core',
+    impact: 'Patients register and book on their own, without staff on the phone; runs on the clinic hardware at zero hosting cost.',
+    links: [],
     title: 'Intelligent CRM & Scheduling Agent',
     oneLiner: 'Multi-agent assistant for clinic communication and appointment scheduling.',
     desc: "Developed as a freelance client solution, this intelligent conversational system automates patient registration, appointment scheduling, clinic information retrieval, and treatment-related queries. It was deployed locally on n8n via Docker to accommodate the client's requirement to avoid host costs.",
@@ -65,6 +119,9 @@ export const PROJECTS = [
   },
   {
     id: 'galapagos-rag',
+    tier: 'core',
+    impact: 'Answers questions over the Gal\u00e1pagos special-regime framework with the token budget and system prompts fully under control, which the n8n prototype could not guarantee.',
+    links: [],
     title: 'Galapagos Legal Assistant',
     oneLiner: 'RAG system for regional special-regime legislation. TITEC 2026 paper co-author.',
     desc: 'A Retrieval-Augmented Generation (RAG) chatbot designed to answer complex legal questions. Initially prototyped with n8n for rapid testing, the final system was developed entirely in pure LangChain to ensure precise token management, advanced system prompting, and robust performance.',
@@ -80,6 +137,9 @@ export const PROJECTS = [
   },
   {
     id: 'sales-assistant',
+    tier: 'core',
+    impact: 'A sale is logged from a single chat message instead of a manual spreadsheet entry, and repeated references are rejected before they reach the database.',
+    links: [{ label: 'Repository', url: 'https://github.com/LanderXavier/bot_ventas' }],
     title: 'Conversational Sales Registration Assistant',
     oneLiner: 'Messaging sales automation with AI extraction and PostgreSQL.',
     desc: 'Developed as a freelance client solution, this conversational assistant lets salespeople register sales by text message and receipt photos. A state machine merges multi-message drafts, an interchangeable LLM extracts amount, payment method, customer and reference, and everything is stored idempotently in PostgreSQL with owner reports and automatic notifications.',
@@ -93,25 +153,12 @@ export const PROJECTS = [
       'Daily totals, per-seller reports, review queue and owner alerts',
     ],
     images: ventasImages,
-    github: 'https://github.com/LanderXavier/bot_ventas',
-  },
-  {
-    id: 'mood-mirror',
-    title: 'Mood Mirror',
-    oneLiner: 'Flutter mobile app for sentiment analysis and facial emotion recognition.',
-    desc: 'A mobile journaling application built with Flutter and connected to FastAPI for sentiment analysis and facial emotion recognition, helping users track emotional well-being over time.',
-    stack: 'Flutter · FastAPI · Sentiment Analysis · Facial Emotion Recognition',
-    proof: 'Built',
-    features: [
-      'Analyzes sentiment in daily journal entries',
-      'Recognizes facial emotions from user-submitted photos',
-      'Connects a Flutter mobile experience to a FastAPI backend',
-      'Visualizes mood evolution over time',
-    ],
-    images: moodImages,
   },
   {
     id: 'farmville',
+    tier: 'core',
+    impact: 'Real-time field telemetry on a low-latency runtime; 3rd place at Comufest 2026.',
+    links: [],
     title: 'Farmville YT',
     oneLiner: 'IoT telemetry system. 3rd place at Comufest 2026.',
     desc: 'An IoT telemetry system using a Raspberry Pi with the PREEMPT_RT kernel, Arduino sensors, and React Native dashboards for real-time agricultural monitoring. Awarded 3rd place at Comufest 2026.',
@@ -126,8 +173,27 @@ export const PROJECTS = [
     images: farmImages,
   },
   {
+    id: 'mood-mirror',
+    tier: 'supporting',
+    links: [],
+    title: 'Mood Mirror',
+    oneLiner: 'Flutter mobile app for sentiment analysis and facial emotion recognition.',
+    desc: 'A mobile journaling application built with Flutter and connected to FastAPI for sentiment analysis and facial emotion recognition, helping users track emotional well-being over time.',
+    stack: 'Flutter · FastAPI · Sentiment Analysis · Facial Emotion Recognition',
+    proof: 'Built',
+    features: [
+      'Analyzes sentiment in daily journal entries',
+      'Recognizes facial emotions from user-submitted photos',
+      'Connects a Flutter mobile experience to a FastAPI backend',
+      'Visualizes mood evolution over time',
+    ],
+    images: moodImages,
+  },
+  {
     id: 'kichwa',
-    title: 'Kiwcha APP',
+    tier: 'supporting',
+    links: [],
+    title: 'Kichwa App',
     oneLiner: 'Gamified, Duolingo-style mobile app for interactive Kichwa learning.',
     desc: 'A Duolingo-style mobile application designed for learning the Kichwa language. Developed as a community outreach (vinculación) project at Yachay Tech, utilizing local JSON files for lightweight, offline data storage.',
     stack: 'Flutter · Dart · JSON · Mobile Development',
@@ -144,16 +210,16 @@ export const PROJECTS = [
 
 export const EXPERIENCES = [
   {
-    role: 'Freelance AI Automation Engineer',
-    company: 'Independent / Remote',
+    role: 'AI Automation Engineer (Freelance Contractor)',
+    company: 'The Crossing Studio · Remote',
     period: 'May 2026 - Present',
-    location: 'Ecuador',
+    location: 'Quito, Ecuador',
     type: 'Freelance',
     current: true,
     highlights: [
-      'Designs and deploys custom RAG pipelines for real-world automation workflows.',
-      'Builds backend microservices with FastAPI and integrates APIs, databases, and cloud services.',
-      'Develops AI agents for structured information extraction and operational processes.',
+      'Built a conversational WhatsApp assistant for sales logging (LangChain/LangGraph agents, FastAPI, PostgreSQL, WhatsApp Cloud API, Gemini), designing the agent state machine and tool-calling flow for structured data extraction; migrated it from a Telegram prototype to production for an early-stage startup.',
+      'Built an automated appointment management system (n8n, Telegram, Supabase/PostgreSQL) for a dental clinic, reducing manual scheduling.',
+      'Deploy and maintain client services on a DigitalOcean VPS with Docker Compose (HTTPS, environment isolation, API credential management).',
     ],
   },
   {

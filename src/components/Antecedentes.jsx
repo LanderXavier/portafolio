@@ -5,10 +5,12 @@ export default function Antecedentes() {
   return (
     <Clausula n={1} name="Background" job="Scope and signals on record">
       <ul className="max-w-2xl border-t border-line">
-        {SCREEN_CHECKS.map((s) => (
+        {SCREEN_CHECKS.map((s, i) => (
           <li
             key={s.check}
-            className="grid sm:grid-cols-[190px_1fr] gap-1 sm:gap-6 py-4 border-b border-line"
+            data-reveal
+            style={{ '--reveal-delay': `${i * 50}ms` }}
+            className="reveal grid sm:grid-cols-[190px_1fr] gap-1 sm:gap-6 py-4 border-b border-line"
           >
             <div className="font-semibold">{s.check}</div>
             <p className="text-muted text-[15px] leading-relaxed">{s.detail}</p>
@@ -16,14 +18,16 @@ export default function Antecedentes() {
         ))}
       </ul>
 
-      <h3 className="font-display text-xl font-bold tracking-tight mt-12 mb-2">
+      <h3 className="font-display text-xl font-bold tracking-tight mt-12 mb-2 reveal" data-reveal>
         Areas on record
       </h3>
       <ul className="border-t border-line">
-        {AREAS.map((a) => (
+        {AREAS.map((a, i) => (
           <li
             key={a.title}
-            className="grid sm:grid-cols-[220px_1fr] gap-1 sm:gap-6 py-4 border-b border-line"
+            data-reveal
+            style={{ '--reveal-delay': `${Math.min(i, 5) * 45}ms` }}
+            className="reveal grid sm:grid-cols-[220px_1fr] gap-1 sm:gap-6 py-4 border-b border-line"
           >
             <div className="font-semibold">{a.title}</div>
             <div>
